@@ -1,0 +1,27 @@
+services:
+  redis:
+    image: redis:8-alpine
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: alerts
+      POSTGRES_DB: alerts
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  price-feed:
+    build: ./price-feed
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+  web:
+    build: ./web
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:
