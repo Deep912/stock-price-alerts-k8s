@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: price-feed
+  labels:
+    app: price-feed
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: price-feed
+  template:
+    metadata:
+      name: price-feed
+      labels:
+        app: price-feed
+    spec:
+      containers:
+        - name: price-feed
+          image: price-feed:v1
+          env:
+            - name: REDIS_HOST
+              value: "redis"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
